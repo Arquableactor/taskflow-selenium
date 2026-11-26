@@ -1,0 +1,19 @@
+{
+  "name": "taskflow-selenium",
+  "version": "1.0.0",
+  "description": "TaskFlow (CRUD de tareas con inicio de sesion) y sus pruebas automatizadas con Selenium WebDriver",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node app/server.js",
+    "test": "node --test",
+    "test:e2e": "mocha"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "chai": "^6.3.0",
+    "mocha": "^12.0.3",
+    "mochawesome": "^8.1.1",
+    "selenium-webdriver": "^4.46.0"
+  }
+}

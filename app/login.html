@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión · TaskFlow</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/login.js"></script>
+</head>
+<body>
+  <main class="contenedor contenedor--login">
+    <header class="encabezado">
+      <h1>TaskFlow</h1>
+      <p class="texto-secundario">Inicia sesión para ver tus tareas.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="titulo-login">
+      <h2 class="panel__titulo" id="titulo-login">Iniciar sesión</h2>
+
+      <form id="formulario-login" novalidate>
+        <div class="campo">
+          <label for="usuario">Usuario</label>
+          <input id="usuario" name="usuario" type="text" autocomplete="username" aria-describedby="error-usuario">
+          <p class="campo__error" id="error-usuario"></p>
+        </div>
+
+        <div class="campo">
+          <label for="contrasena">Contraseña</label>
+          <input id="contrasena" name="contrasena" type="password" autocomplete="current-password"
+            aria-describedby="error-contrasena">
+          <p class="campo__error" id="error-contrasena"></p>
+        </div>
+
+        <p id="mensaje-login" class="campo__error" role="alert"></p>
+
+        <div class="formulario__acciones">
+          <button type="submit" class="boton boton--principal" id="boton-entrar">Entrar</button>
+        </div>
+      </form>
+
+      <p class="texto-secundario login__ayuda">Usuario de demostración: <strong>admin</strong> · contraseña: <strong>TaskFlow2026</strong></p>
+    </section>
+  </main>
+</body>
+</html>

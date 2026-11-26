@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow</title>
+  <link rel="icon" href="data:,">
+  <!-- Script clasico para redirigir antes de pintar la pagina; la clave debe coincidir con CLAVE_SESION de js/auth.js -->
+  <script>if (!sessionStorage.getItem('taskflow.sesion')) location.replace('login.html');</script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main class="contenedor">
+    <header class="encabezado">
+      <h1>TaskFlow</h1>
+      <p class="texto-secundario">Organiza tus tareas del día.</p>
+      <div class="sesion">
+        <span class="texto-secundario">Sesión: <strong id="usuario-actual"></strong></span>
+        <button type="button" class="boton boton--texto" id="boton-salir">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <p id="aviso" class="aviso" role="alert" hidden></p>
+
+    <section class="resumen" aria-label="Resumen de tareas">
+      <div class="estadistica estadistica--total">
+        <span class="estadistica__valor" id="contador-total">0</span>
+        <span class="estadistica__nombre">Total</span>
+      </div>
+      <div class="estadistica estadistica--pendientes">
+        <span class="estadistica__valor" id="contador-pendientes">0</span>
+        <span class="estadistica__nombre">Pendientes</span>
+      </div>
+      <div class="estadistica estadistica--completadas">
+        <span class="estadistica__valor" id="contador-completadas">0</span>
+        <span class="estadistica__nombre">Completadas</span>
+      </div>
+      <div class="avance">
+        <div class="avance__texto">
+          <label for="barra-avance">Avance</label>
+          <span id="porcentaje-avance">0%</span>
+        </div>
+        <progress id="barra-avance" class="avance__barra" max="100" value="0"></progress>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-formulario">
+      <h2 class="panel__titulo" id="titulo-formulario">Nueva tarea</h2>
+
+      <form id="formulario-tarea" novalidate>
+        <div class="campo">
+          <label for="titulo">Título</label>
+          <input id="titulo" name="titulo" type="text" autocomplete="off" aria-describedby="error-titulo">
+          <p class="campo__error" id="error-titulo"></p>
+        </div>
+
+        <div class="campo">
+          <label for="descripcion">Descripción <span class="texto-secundario">(opcional)</span></label>
+          <textarea id="descripcion" name="descripcion" rows="3" aria-describedby="error-descripcion"></textarea>
+          <p class="campo__error" id="error-descripcion"></p>
+        </div>
+
+        <div class="formulario__fila">
+          <div class="campo">
+            <label for="fecha">Fecha <span class="texto-secundario">(opcional)</span></label>
+            <input id="fecha" name="fecha" type="date" aria-describedby="error-fecha">
+            <p class="campo__error" id="error-fecha"></p>
+          </div>
+
+          <div class="campo">
+            <label for="prioridad">Prioridad</label>
+            <select id="prioridad" name="prioridad">
+              <option value="alta">Alta</option>
+              <option value="media" selected>Media</option>
+              <option value="baja">Baja</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="formulario__acciones">
+          <button type="submit" class="boton boton--principal" id="boton-guardar">Agregar tarea</button>
+          <button type="button" class="boton" id="boton-cancelar" hidden>Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-listado">
+      <div class="panel__cabecera">
+        <h2 id="titulo-listado">Mis tareas</h2>
+        <div class="filtros" role="group" aria-label="Filtrar tareas">
+          <button type="button" class="filtro" data-filtro="todas" aria-pressed="true">Todas</button>
+          <button type="button" class="filtro" data-filtro="pendientes" aria-pressed="false">Pendientes</button>
+          <button type="button" class="filtro" data-filtro="completadas" aria-pressed="false">Completadas</button>
+        </div>
+      </div>
+
+      <div class="campo buscador">
+        <input id="busqueda" type="search" placeholder="Buscar por título o descripción"
+          aria-label="Buscar tareas" autocomplete="off">
+      </div>
+
+      <ul id="lista-tareas" class="lista"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-respaldo">
+      <h2 class="panel__titulo" id="titulo-respaldo">Respaldo</h2>
+      <p class="texto-secundario respaldo__ayuda">Guarda tus tareas en un archivo JSON o restáuralas desde uno.</p>
+      <div class="respaldo__acciones">
+        <button type="button" class="boton" id="boton-exportar">Exportar JSON</button>
+        <button type="button" class="boton" id="boton-importar">Importar JSON</button>
+        <input type="file" id="archivo-importar" accept=".json,application/json" hidden>
+      </div>
+      <p id="mensaje-respaldo" class="respaldo__mensaje" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

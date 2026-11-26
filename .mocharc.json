@@ -1,0 +1,14 @@
+{
+  "spec": "tests/specs/*.spec.js",
+  "require": "tests/support/hooks.js",
+  "timeout": 30000,
+  "reporter": "mochawesome",
+  "reporter-option": [
+    "reportDir=reports",
+    "reportFilename=reporte-pruebas",
+    "reportTitle=TaskFlow - Pruebas automatizadas con Selenium",
+    "reportPageTitle=Reporte de pruebas TaskFlow",
+    "inline=true",
+    "json=false"
+  ]
+}

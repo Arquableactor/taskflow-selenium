@@ -4,7 +4,7 @@ Pruebas automatizadas de extremo a extremo para **TaskFlow**, una aplicación we
 
 | Entregable | Enlace |
 |---|---|
-| Historias de usuario (Azure DevOps) | _pendiente_ |
+| Historias de usuario (Jira) | [Tablero KAN](https://arquableactor.atlassian.net/jira/software/projects/KAN/boards/1) |
 | Video demostrativo | _pendiente_ |
 
 ## Qué se prueba
@@ -19,7 +19,7 @@ Pruebas automatizadas de extremo a extremo para **TaskFlow**, una aplicación we
 | HU-04 Editar tarea | CP-10 Cambia título y prioridad | CP-11 Título vacío, no guarda | CP-12 Fecha 29/02/2028 (año bisiesto) |
 | HU-05 Eliminar tarea | CP-13 Confirma y baja el contador | CP-14 Cancela, la tarea sigue | CP-15 Elimina la última, estado vacío |
 
-El detalle de cada historia, con sus criterios de aceptación y de rechazo, está en Azure DevOps; [`docs/historias-de-usuario.md`](docs/historias-de-usuario.md) es el texto fuente.
+El detalle de cada historia, con sus criterios de aceptación y de rechazo, está en Jira; [`docs/historias-de-usuario.md`](docs/historias-de-usuario.md) es el texto fuente.
 
 ## Requisitos
 

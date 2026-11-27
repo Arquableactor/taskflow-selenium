@@ -1,6 +1,6 @@
 # Historias de usuario — TaskFlow
 
-Texto fuente de las 5 historias que se registran en Azure DevOps (tipo de elemento **User Story**). Cada historia tiene sus criterios de aceptación y de rechazo, y los casos de prueba automatizados que la cubren.
+Texto fuente de las 5 historias que se registran en Jira (tipo de incidencia **Historia**). Cada historia tiene sus criterios de aceptación y de rechazo, y los casos de prueba automatizados que la cubren.
 
 Usuario de prueba: `admin` · contraseña `TaskFlow2026`.
 

@@ -5,7 +5,7 @@ Pruebas automatizadas de extremo a extremo para **TaskFlow**, una aplicación we
 | Entregable | Enlace |
 |---|---|
 | Historias de usuario (Jira) | [Tablero KAN](https://arquableactor.atlassian.net/jira/software/projects/KAN/boards/1) |
-| Video demostrativo | _pendiente_ |
+| Video demostrativo | https://youtu.be/UE0xD-JVcXk |
 
 ## Qué se prueba
 

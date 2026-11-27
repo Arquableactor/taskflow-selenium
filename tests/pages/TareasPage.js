@@ -1,5 +1,5 @@
 import { By, Key, until } from 'selenium-webdriver';
-import { ESPERA_MS } from '../support/config.js';
+import { ESPERA_MS, pausar } from '../support/config.js';
 
 // Fila del listado cuyo titulo es exactamente el texto dado
 function filaPorTitulo(titulo) {
@@ -20,11 +20,13 @@ export class TareasPage {
     const campo = await this.campo(id);
     await campo.clear();
     await campo.sendKeys(texto);
+    await pausar(this.driver);
   }
 
   // fecha en formato dd/mm/aaaa; sin click, para que el cursor empiece en el dia y no en el segmento pulsado
   async escribirFecha(fecha) {
     await (await this.campo('fecha')).sendKeys(fecha.replaceAll('/', ''));
+    await pausar(this.driver);
   }
 
   async llenarFormulario({ titulo, descripcion, fecha, prioridad }) {
@@ -33,11 +35,13 @@ export class TareasPage {
     if (fecha !== undefined) await this.escribirFecha(fecha);
     if (prioridad !== undefined) {
       await this.campo('prioridad').findElement(By.css(`option[value="${prioridad}"]`)).click();
+      await pausar(this.driver);
     }
   }
 
-  guardar() {
-    return this.campo('boton-guardar').click();
+  async guardar() {
+    await this.campo('boton-guardar').click();
+    await pausar(this.driver);
   }
 
   async crearTarea(datos) {
@@ -65,6 +69,7 @@ export class TareasPage {
 
   async editar(titulo) {
     await (await this.fila(titulo)).findElement(By.css('[data-accion="editar"]')).click();
+    await pausar(this.driver);
   }
 
   // aceptar=false pulsa "Cancelar" en la confirmacion del navegador; devuelve el texto del dialogo
@@ -72,8 +77,11 @@ export class TareasPage {
     await (await this.fila(titulo)).findElement(By.css('[data-accion="eliminar"]')).click();
     const dialogo = await this.driver.wait(until.alertIsPresent(), ESPERA_MS);
     const texto = await dialogo.getText();
+    // Deja ver el dialogo de confirmacion antes de responderlo
+    await pausar(this.driver);
     if (aceptar) await dialogo.accept();
     else await dialogo.dismiss();
+    await pausar(this.driver);
     return texto;
   }
 
@@ -81,6 +89,7 @@ export class TareasPage {
     const campo = await this.campo('busqueda');
     await campo.sendKeys(Key.chord(Key.CONTROL, 'a'), Key.BACK_SPACE);
     if (texto) await campo.sendKeys(texto);
+    await pausar(this.driver);
   }
 
   mensajeListaVacia() {

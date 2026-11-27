@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "node app/server.js",
     "test": "node --test",
-    "test:e2e": "mocha"
+    "test:e2e": "mocha",
+    "test:demo": "PASO_MS=700 PAUSA_MS=2000 mocha --timeout 120000"
   },
   "license": "MIT",
   "devDependencies": {

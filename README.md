@@ -32,7 +32,7 @@ El detalle de cada historia, con sus criterios de aceptación y de rechazo, est�
 npm install
 npm run test:e2e          # 15 pruebas Selenium, con el navegador visible
 HEADLESS=1 npm run test:e2e   # sin abrir ventanas
-PAUSA_MS=1500 npm run test:e2e  # deja ver el resultado de cada prueba 1,5 s (útil para grabar)
+npm run test:demo         # modo demo: 0,7 s entre acciones y 2 s al final de cada prueba (para grabar)
 npm test                  # 74 pruebas unitarias de la lógica (node:test)
 npm run dev               # la app en http://localhost:3000
 ```

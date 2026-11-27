@@ -1,5 +1,5 @@
 import { By, until } from 'selenium-webdriver';
-import { ESPERA_MS, URL_BASE } from '../support/config.js';
+import { ESPERA_MS, URL_BASE, pausar } from '../support/config.js';
 
 export const USUARIO_VALIDO = 'admin';
 export const CONTRASENA_VALIDA = 'TaskFlow2026';
@@ -13,6 +13,7 @@ export class LoginPage {
   async abrir() {
     await this.driver.get(`${URL_BASE}/login.html`);
     await this.driver.wait(until.elementLocated(By.id('formulario-login')), ESPERA_MS);
+    await pausar(this.driver);
   }
 
   async iniciarSesion(usuario, contrasena) {
@@ -20,9 +21,12 @@ export class LoginPage {
     const campoContrasena = await this.driver.findElement(By.id('contrasena'));
     await campoUsuario.clear();
     await campoUsuario.sendKeys(usuario);
+    await pausar(this.driver);
     await campoContrasena.clear();
     await campoContrasena.sendKeys(contrasena);
+    await pausar(this.driver);
     await this.driver.findElement(By.id('boton-entrar')).click();
+    await pausar(this.driver);
   }
 
   // Atajo para las historias del CRUD, que empiezan con la sesion abierta
